@@ -1,0 +1,78 @@
+syntax = "proto3";
+
+package pol;
+
+option go_package = "github.com/ildusdavydov/MSP_LATAM/proto;proto";
+
+service Cashier {
+  rpc GetCheckoutSchema(CheckoutSchemaRequest) returns (CheckoutSchemaResponse) {}
+}
+
+service Risk {
+  rpc Score(ScoreRequest) returns (ScoreResponse) {}
+}
+
+service Routing {
+  rpc RoutePayment(RouteRequest) returns (RouteResponse) {}
+}
+
+service Provider {
+  rpc ProcessPayment(ProcessRequest) returns (ProcessResponse) {}
+}
+
+service Ledger {
+  rpc AppendEvent(Event) returns (AppendResponse) {}
+}
+
+message CheckoutSchemaRequest {
+  string country = 1;
+  string partner_id = 2;
+}
+
+message CheckoutSchemaResponse {
+  string schema_json = 1;
+}
+
+message ScoreRequest {
+  string transaction_id = 1;
+  string user_id = 2;
+  double amount = 3;
+}
+
+message ScoreResponse {
+  double score = 1;
+  bool require_step_up = 2;
+}
+
+message RouteRequest {
+  string transaction_id = 1;
+  double amount = 2;
+  string currency = 3;
+  string country = 4;
+}
+
+message RouteResponse {
+  string provider = 1;
+}
+
+message ProcessRequest {
+  string transaction_id = 1;
+  double amount = 2;
+  string provider = 3;
+}
+
+message ProcessResponse {
+  string status = 1;
+  string provider_reference = 2;
+}
+
+message Event {
+  string id = 1;
+  string type = 2;
+  string payload = 3;
+  int64 created_at = 4;
+}
+
+message AppendResponse {
+  bool ok = 1;
+}
